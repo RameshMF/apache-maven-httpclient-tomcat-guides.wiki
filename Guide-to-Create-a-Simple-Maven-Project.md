@@ -4,15 +4,15 @@ you follow along with the development of the project.
 
 This guide aims to introduce you to the simplest possible Maven project and then presents some of the core concepts that make Maven a solid build platform. After reading it, you’ll have a fundamental understanding of the build lifecycle, Maven
 repositories, dependency management, and the Project Object Model (POM).
-
+### Creating a Project
 Let's start a new Maven project, use the Maven Archetype plugin from the command line.
 
-Step 1: Go to your work-space and type below simple maven command. Note that whole command should be single line.
-During build processing maven gives you some options like select version and package names.
+You will need somewhere for your project to reside, create a directory somewhere and start a shell in that directory. On your command line, execute the following Maven goal:
 
 ```
 mvn archetype:generate -DgroupId=com.companyname.projectname  -DartifactId=simple-maven-project  -Dpackage=com.companyname.projectname  -Dversion=1.0-SNAPSHOT
 ```
+Note that whole command should be single line.
 After build success, we will see below output in command line console.
 ```
 [INFO] ------------------------------------------------------------------------
@@ -22,7 +22,10 @@ After build success, we will see below output in command line console.
 [INFO] Finished at: 2018-06-20T10:50:40+05:30
 [INFO] ------------------------------------------------------------------------
 ```
-
+You will notice that the generate goal created a directory with the same name given as the artifactId. Change into that directory.
+```
+cd simple-maven-project
+```
 Once we’ve generated a project, take a look at the directory structure Maven created under the simple
 directory:
 
@@ -117,7 +120,6 @@ Step 3: To prove to yourself that this program works, run it from the command li
 java -cp target/simple-maven-project-1.0-SNAPSHOT.jar com.companyname.projectname.App
 ```
 
-console output diagram here
-
-Simple pom.xml looks 
+### Conclusion
+We hope this quick overview has piqued your interest in the versatility of Maven. Note that this is a very truncated quick-start guide. Now you are ready for more comprehensive details concerning the actions you have just performed. Check out the Maven Getting Started Guide.
 
