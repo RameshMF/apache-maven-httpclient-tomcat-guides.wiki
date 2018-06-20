@@ -3,6 +3,13 @@ In this guide, we create a simple web application with the Maven Archetype plugi
 Table of contents
 1. Creating the Maven Web Project
 2. Maven Standard Directory Layout
+3. Adding J2EE Dependencies
+4. Adding a Simple Servlet
+5. Mapping the Simple Servlet in Deployment Descriptor(web.xml)
+6. Run Web Application
+7. Demo
+8. Conclusion
+
 ### 1. Creating the Maven Web Project
 To create your web application:
 ```
@@ -256,5 +263,5 @@ Once the jetty server is started just hit the below URL in browser:
 ```
 http://localhost:8080/maven-webapp/simple
 ```
-Conclusion
+8. Conclusion
 In this example, we have learned how to create simple maven based web application and we have run this web application in a Servlet container named jetty , added some j2ee dependencies, written a simple Servlet, and generate a WAR file.
