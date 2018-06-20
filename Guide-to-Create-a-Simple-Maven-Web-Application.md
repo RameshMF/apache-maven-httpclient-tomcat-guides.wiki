@@ -263,5 +263,5 @@ Once the jetty server is started just hit the below URL in browser:
 ```
 http://localhost:8080/maven-webapp/simple
 ```
-8. Conclusion
+### 8. Conclusion
 In this example, we have learned how to create simple maven based web application and we have run this web application in a Servlet container named jetty , added some j2ee dependencies, written a simple Servlet, and generate a WAR file.
