@@ -1,6 +1,8 @@
 In this guide, we learn how to create Maven Multi-Module using Command Line with very easy steps.
 A multi-module project is defined by a parent POM referencing one or more sub-modules. In this example we will create a **blogger** web application with different modules.
 Let's create a `blogger` as parent project and it's 3 sub-modules are `blogger-core`, `blogger-common`, `blogger-web`.
+## Create Maven Multi Module using Command Line
+Below are steps to create parent and sub-modules projects.
 
 ### Step 1 : Create Parent project - blogger
 To create Parent project:
@@ -264,7 +266,7 @@ the updated pom.xml files for all the parent and sub-modules.
 </project>
 
 ```
-2. Build Multi Module
+## 2. Build Multi Module
 To test all the multi-module project setup is correct then run below maven common on blogger parent project:
 ```
 mvn clean install
@@ -287,5 +289,5 @@ The output of above commond
 That's it. Now can import this project into Eclipse IDE.
 In Eclipse , File->Import->Maven->Existing maven projects
 
-3. Conclusion
+## 3. Conclusion
 In this guide, we have learned how to create maven Multi Module using Command Line by taking `blogger` project as an example.
