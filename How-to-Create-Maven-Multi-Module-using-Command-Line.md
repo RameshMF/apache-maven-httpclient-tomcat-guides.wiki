@@ -77,7 +77,7 @@ If you don't change this pom.xml then you will get below build fail error:
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-archetype-plugin:3.0.1:generate (default-cli) validPackaging: **Unable to add module to the current project as it is not of packaging type 'pom'** -> [Help 1]
 ```
-Step 3 : Create sub-modules
+### Step 3 : Create sub-modules
 Change directory via below command
 
 ```
@@ -92,9 +92,10 @@ mvn archetype:generate -DgroupId=com.companyname.blogger  -DartifactId=blogger-c
 ```
 mvn archetype:generate -DgroupId=com.companyname.blogger  -DartifactId=blogger-common
 ```
-3. Create blogger-web module and it is web application packaged with war file.
+3. Create blogger-web module and it is web application packaged with war file. The archetype for maven web application is ** -DarchetypeArtifactId=maven-archetype-webapp** 
+
 ```
-mvn archetype:generate -DgroupId=com.companyname.blogger  -DartifactId=blogger-web
+mvn archetype:generate -DgroupId=com.companyname.blogger  -DartifactId=blogger-web -DarchetypeArtifactId=maven-archetype-webapp
 ```
 
 Now if you open the blogger parent project pom.xml, you will find all three modules being added in there.
@@ -124,13 +125,13 @@ blogger-common module is package with jar
 ```
 <packaging>jar</packaging>
 ```
-blogger-we module is package with war
+blogger-web module is already packaging with war.
 ```
 <packaging>war</packaging>
 ```
-Step 5: Updated pom.xml files for all the parent and sub-modules.
+the updated pom.xml files for all the parent and sub-modules.
 
-blogger parent project pom.xml:
+1. **blogger** parent project pom.xml:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -163,7 +164,7 @@ blogger parent project pom.xml:
   </modules>
 </project>
 ```
-blogger-core sub-module pom.xml:
+2. **blogger-core** sub-module pom.xml:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -198,7 +199,7 @@ blogger-core sub-module pom.xml:
   </dependencies>
 </project>
 ```
-blogger-common sub-module pom.xml:
+3. **blogger-common** sub-module pom.xml:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -234,47 +235,57 @@ blogger-common sub-module pom.xml:
 </project>
 ```
 
-blogger-websub-module pom.xml:
+4. **blogger-web** sub-module pom.xml:
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version="1.0"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <artifactId>blogger</artifactId>
     <groupId>com.companyname.blogger</groupId>
+    <artifactId>blogger</artifactId>
     <version>1.0-SNAPSHOT</version>
   </parent>
-
   <groupId>com.companyname.blogger</groupId>
   <artifactId>blogger-web</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>war</packaging>
-  <name>blogger-web</name>
-  <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
-
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.7</maven.compiler.source>
-    <maven.compiler.target>1.7</maven.compiler.target>
-  </properties>
-
+  <name>blogger-web Maven Webapp</name>
+  <url>http://maven.apache.org</url>
   <dependencies>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>4.11</version>
+      <version>3.8.1</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <finalName>blogger-web</finalName>
+  </build>
 </project>
+
 ```
 
 To test all the multi-module project setup is correct then run below maven common on blogger parent project:
 ```
 mvn clean install
 ```
-
+The output of above commond
+```
+[INFO] Reactor Summary:
+[INFO]
+[INFO] blogger 1.0-SNAPSHOT ............................... SUCCESS [  0.746 s]
+[INFO] blogger-common ..................................... SUCCESS [  5.727 s]
+[INFO] blogger-core ....................................... SUCCESS [  1.775 s]
+[INFO] blogger-web Maven Webapp 1.0-SNAPSHOT .............. SUCCESS [  0.809 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 9.289 s
+[INFO] Finished at: 2018-06-20T14:20:05+05:30
+[INFO] ------------------------------------------------------------------------
+```
 That's it. Now can import this project into Eclipse IDE.
 In Eclipse , File->Import->Maven->Existing maven projects
 
