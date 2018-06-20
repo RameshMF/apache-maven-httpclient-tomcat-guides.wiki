@@ -15,30 +15,6 @@ mvn archetype:generate -DgroupId=com.companyname.projectname  -DartifactId=simpl
 ```
 After build success, we will see below output in command line console.
 ```
-[INFO] Using property: groupId = com.companyname.projectname
-[INFO] Using property: artifactId = simple-maven-project
-[INFO] Using property: version = 1.0-SNAPSHOT
-[INFO] Using property: package = com.companyname.projectname
-Confirm properties configuration:
-groupId: com.companyname.projectname
-artifactId: simple-maven-project
-version: 1.0-SNAPSHOT
-package: com.companyname.projectname
- Y: : y
-[INFO] -------------------------------------------------------------------------
----
-[INFO] Using following parameters for creating project from Old (1.x) Archetype:
- maven-archetype-quickstart:1.0
-[INFO] -------------------------------------------------------------------------
----
-[INFO] Parameter: basedir, Value: C:\Ramesh_Study\maven\guides
-[INFO] Parameter: package, Value: com.companyname.projectname
-[INFO] Parameter: groupId, Value: com.companyname.projectname
-[INFO] Parameter: artifactId, Value: simple-maven-project
-[INFO] Parameter: packageName, Value: com.companyname.projectname
-[INFO] Parameter: version, Value: 1.0-SNAPSHOT
-[INFO] project created from Old (1.x) Archetype in dir: C:\Ramesh_Study\maven\gu
-ides\simple-maven-project
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
@@ -50,7 +26,23 @@ ides\simple-maven-project
 Once we’ve generated a project, take a look at the directory structure Maven created under the simple
 directory:
 
-Diagram here
+```
+simple-maven-project
+|-- pom.xml
+`-- src
+    |-- main
+    |   `-- java
+    |       `-- com
+    |           `-- mycompany
+    |               `-- app
+    |                   `-- App.java
+    `-- test
+        `-- java
+            `-- com
+                `-- mycompany
+                    `-- app
+                        `-- AppTest.java
+```
 
 This generated directory adheres to the Maven Standard Directory Layout.
 let's understand these few basic directories:
@@ -108,88 +100,8 @@ The created directory simple-maven-project contains the pom.xml and you can easi
 > cd simple-maven-project
 > mvn clean install
 ```
-Example:
+The command line will print out various actions, and end with the following:
 ```
-C:\Ramesh_Study\maven\guides>cd simple-maven-project
-
-C:\Ramesh_Study\maven\guides\simple-maven-project>mvn clean install
-[INFO] Scanning for projects...
-[INFO]
-[INFO] ----------< com.companyname.projectname:simple-maven-project >----------
-[INFO] Building simple-maven-project 1.0-SNAPSHOT
-[INFO] --------------------------------[ jar ]---------------------------------
-[INFO]
-[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ simple-maven-project -
---
-[INFO] Deleting C:\Ramesh_Study\maven\guides\simple-maven-project\target
-[INFO]
-[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ simple-mav
-en-project ---
-[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources,
-i.e. build is platform dependent!
-[INFO] skip non existing resourceDirectory C:\Ramesh_Study\maven\guides\simple-m
-aven-project\src\main\resources
-[INFO]
-[INFO] --- maven-compiler-plugin:3.1:compile (default-compile) @ simple-maven-pr
-oject ---
-[INFO] Changes detected - recompiling the module!
-[WARNING] File encoding has not been set, using platform encoding Cp1252, i.e. b
-uild is platform dependent!
-[INFO] Compiling 1 source file to C:\Ramesh_Study\maven\guides\simple-maven-proj
-ect\target\classes
-[INFO]
-[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ si
-mple-maven-project ---
-[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources,
-i.e. build is platform dependent!
-[INFO] skip non existing resourceDirectory C:\Ramesh_Study\maven\guides\simple-m
-aven-project\src\test\resources
-[INFO]
-[INFO] --- maven-compiler-plugin:3.1:testCompile (default-testCompile) @ simple-
-maven-project ---
-[INFO] Changes detected - recompiling the module!
-[WARNING] File encoding has not been set, using platform encoding Cp1252, i.e. b
-uild is platform dependent!
-[INFO] Compiling 1 source file to C:\Ramesh_Study\maven\guides\simple-maven-proj
-ect\target\test-classes
-[INFO]
-[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ simple-maven-proje
-ct ---
-[INFO] Surefire report directory: C:\Ramesh_Study\maven\guides\simple-maven-proj
-ect\target\surefire-reports
-Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/
-surefire/surefire-junit3/2.12.4/surefire-junit3-2.12.4.pom
-Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/s
-urefire/surefire-junit3/2.12.4/surefire-junit3-2.12.4.pom (1.7 kB at 486 B/s)
-Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/
-surefire/surefire-junit3/2.12.4/surefire-junit3-2.12.4.jar
-Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/s
-urefire/surefire-junit3/2.12.4/surefire-junit3-2.12.4.jar (26 kB at 26 kB/s)
-
--------------------------------------------------------
- T E S T S
--------------------------------------------------------
-Running com.companyname.projectname.AppTest
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.01 sec
-
-Results :
-
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-
-[INFO]
-[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ simple-maven-project ---
-[INFO] Building jar: C:\Ramesh_Study\maven\guides\simple-maven-project\target\si
-mple-maven-project-1.0-SNAPSHOT.jar
-[INFO]
-[INFO] --- maven-install-plugin:2.4:install (default-install) @ simple-maven-pro
-ject ---
-[INFO] Installing C:\Ramesh_Study\maven\guides\simple-maven-project\target\simpl
-e-maven-project-1.0-SNAPSHOT.jar to C:\Users\gs-1787\.m2\repository\com\companyn
-ame\projectname\simple-maven-project\1.0-SNAPSHOT\simple-maven-project-1.0-SNAPS
-HOT.jar
-[INFO] Installing C:\Ramesh_Study\maven\guides\simple-maven-project\pom.xml to C
-:\Users\gs-1787\.m2\repository\com\companyname\projectname\simple-maven-project\
-1.0-SNAPSHOT\simple-maven-project-1.0-SNAPSHOT.pom
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
