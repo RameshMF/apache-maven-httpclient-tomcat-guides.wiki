@@ -1,3 +1,4 @@
+### Create Maven Simple Project
 On to creating your first project! In order to create the simplest of Maven projects, execute the following from the command line:
 ```
 mvn -B archetype:generate \
