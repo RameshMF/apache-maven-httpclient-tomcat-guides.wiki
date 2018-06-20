@@ -26,6 +26,7 @@ You will notice that the generate goal created a directory with the same name gi
 ```
 cd simple-maven-project
 ```
+### Maven Standard Directory Layout
 Once we’ve generated a project, take a look at the directory structure Maven created under the simple
 directory:
 
@@ -58,6 +59,7 @@ is known as the **project’s base directory**.
 
 4. Our project’s test cases are located in `src/test`. Under this directory, Java classes such as JUnit or TestNG tests are placed in `src/test/java`, and classpath resources for tests are located in `src/test/resources`.
 
+### App.java
 The Maven Archetype plugin generated a single class **com.companyname.projectname.App**,which prints 'Hello World!'
 ```java
 package com.companyname.projectname;
@@ -74,7 +76,7 @@ public class App
     }
 }
 ```
-**Simple Project Object Model**
+### Simple Project Object Model(pom.xml)
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
@@ -96,12 +98,12 @@ public class App
 </project>
 ```
 
-Step 2: Let's Building a Simple Project using maven command **mvn install**
+Let's Building a Simple Project using maven command **mvn install** or **mvn package**
 The created directory simple-maven-project contains the pom.xml and you can easily build the project:
 
 ```
 > cd simple-maven-project
-> mvn clean install
+> mvn install
 ```
 The command line will print out various actions, and end with the following:
 ```
@@ -113,11 +115,14 @@ The command line will print out various actions, and end with the following:
 [INFO] ------------------------------------------------------------------------
 ```
 You’ve just created, cleaned, compiled, tested, packaged, and installed the simplest possible Maven project. 
-
-Step 3: To prove to yourself that this program works, run it from the command line.
-
+### Run Packaged JAR 
+You may test the newly compiled and packaged JAR with the following command:
 ```
 java -cp target/simple-maven-project-1.0-SNAPSHOT.jar com.companyname.projectname.App
+```
+Which will print the quintessential:
+```
+Hello World!
 ```
 
 ### Conclusion
