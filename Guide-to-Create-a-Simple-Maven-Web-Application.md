@@ -1,6 +1,9 @@
-In this guide, we create a simple web application with the Maven Archetype plugin. We’ll run this web application in a Servlet container named tomcat, add some dependencies, write a simple Servlet, and generate a WAR file. At the end of this chapter, you will be able to start using Maven to accelerate the development of web applications.
+In this guide, we create a simple web application with the Maven Archetype plugin. We’ll run this web application in a Servlet container named jetty or tomcat, add some dependencies, write a simple Servlet, and generate a WAR file. At the end of this chapter, you will be able to start using Maven to accelerate the development of web applications.
 
-### Creating the Maven Web Project
+Table of contents
+1. Creating the Maven Web Project
+2. Maven Standard Directory Layout
+### 1. Creating the Maven Web Project
 To create your web application:
 ```
 mvn archetype:generate -DgroupId=com.companyname.simpleweb -DartifactId=simple-webapp -Dpackage=com.companyname.projectname -Dversion=1.0-SNAPSHOT
@@ -20,7 +23,7 @@ Note that whole command should be single line. After build success, we will see 
 [INFO] Finished at: 2018-06-20T12:35:13+05:30
 [INFO] ------------------------------------------------------------------------
 ```
-### Maven Standard Directory Layout
+### 2. Maven Standard Directory Layout
 
 eclipse diagram here
 
@@ -107,7 +110,6 @@ you will need to configure the Maven Compiler plugin to target Java 8.
 Notice the packaging element contains the value war. This packaging type is what configures Maven
 to produce a web application archive in a WAR file.
 
-
 It is a web application and it should created web.xml(deployment descriptor).
 Example: Contents of src/main/webapp/WEB-INF/web.xml
 ```
@@ -122,7 +124,7 @@ Example: Contents of src/main/webapp/WEB-INF/web.xml
 
 **Imports it into Eclipse IDE – File -> Import… -> Maven -> Existing Maven Projects into workspace.**
 
-### Adding J2EE Dependencies
+### 3. Adding J2EE Dependencies
 To write a servlet, we’ll need to add the Servlet API as a dependency to the project’s POM.
 
 ```xml
@@ -147,7 +149,7 @@ It is also worth pointing out that we have used the provided scope for this depe
 		
 ```
 
-### Adding a Simple Servlet
+### 4. Adding a Simple Servlet
 
 Let’s add a simple servlet to this application and make some changes to the pom.xml and web.xml to support this
 change.
@@ -178,7 +180,7 @@ public class SimpleServlet extends HttpServlet {
 ```
 Our **SimpleServlet **class is just that: a servlet that prints a simple message to the response’s Writer.
 To add this servlet to your web application and map it to a request path, add the servlet and servletmapping elements shown in the following web.xml to your project’s web.xml file. The web.xml file can be found in src/main/webapp/WEB-INF.
-### Mapping the Simple Servlet(web.xml)
+### 5. Mapping the Simple Servlet in Deployment Descriptor(web.xml)
 ```xml
 <!DOCTYPE web-app PUBLIC
  "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
@@ -202,10 +204,10 @@ To add this servlet to your web application and map it to a request path, add th
 ```
 
 That's it. Now you can run the web application either from eclipse or external tomcat or embedded server like jetty.
-### Run Web Application
+### 6. Run Web Application
 
-1. If you are imported maven-webapp application into your eclipse then just do run as server in tomcat server
-2. You can also configure Jetty plugin
+1. If you haveimported **maven-webapp** application into your eclipse then just do run as server in tomcat server.
+2. You can also configure Jetty plugin. In this example let's configure Jetty plugin and run the web application.
 
 **Configuring the Jetty Plugin**
 
@@ -254,3 +256,5 @@ Once the jetty server is started just hit the below URL in browser:
 ```
 http://localhost:8080/maven-webapp/simple
 ```
+Conclusion
+In this example, we have learned how to create simple maven based web application and we have run this web application in a Servlet container named jetty , added some j2ee dependencies, written a simple Servlet, and generate a WAR file.
