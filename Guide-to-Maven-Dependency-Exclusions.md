@@ -1,0 +1,1 @@
+https://maven.apache.org/guides/mini/guide-configuring-maven.html
