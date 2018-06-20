@@ -258,7 +258,7 @@ mvn jetty:run
 [INFO] Started SelectChannelConnector@0.0.0.0:8080
 [INFO] Started Jetty Server
 ```
-### Demo
+### 7. Demo
 Once the jetty server is started just hit the below URL in browser:
 ```
 http://localhost:8080/maven-webapp/simple
