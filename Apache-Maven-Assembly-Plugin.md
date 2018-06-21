@@ -1,8 +1,9 @@
 The Assembly Plugin for Maven is primarily intended to allow users to aggregate the project output along with its dependencies, modules, site documentation, and other files into a single distributable archive.
-Maven Assembly descriptor can be configured in two ways:
+
+Maven Assembly descriptor can be created and configured in two ways:
 
 * Pre-defined Descriptor Files
-* Custom descriptor file(Write our own)
+* Write your own custom descriptor file
 
 ## Pre-defined Descriptor Files
 
@@ -245,3 +246,93 @@ To use the Assembly Plugin in Maven, you simply need to:
 ## Write your own custom assembly
 
 To write your own custom assembly, you will need to refer to the [ Assembly Descriptor Format](https://maven.apache.org/plugins/maven-assembly-plugin/assembly.html) reference.
+
+Guide to creating assemblies
+The assembly mechanism in Maven provides an easy way to create distributions using a assembly descriptor and dependency information found in you POM. In order to use the assembly plug-in you need to configure the assembly plug-in in your POM and it might look like the following:
+```xml
+<project>
+  <parent>
+    <artifactId>maven</artifactId>
+    <groupId>org.apache.maven</groupId>
+    <version>2.0-beta-3-SNAPSHOT</version>
+  </parent>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.apache.maven</groupId>
+  <artifactId>maven-embedder</artifactId>
+  <name>Maven Embedder</name>
+  <version>2.0-beta-3-SNAPSHOT</version>
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>2.5.3</version>
+        <configuration>
+          <descriptor>src/assembly/dep.xml</descriptor>
+        </configuration>
+        <executions>
+          <execution>
+            <id>create-archive</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  ...
+</project>
+```
+You'll notice that the assembly descriptor is located in `${project.basedir}/src/`assembly which is the standard location for assembly descriptors.
+
+The custom descriptor for `dep.xml`
+```xml
+<assembly 
+  xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2" 
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2 
+  http://maven.apache.org/xsd/assembly-1.1.2.xsd">
+ 
+  <!-- TODO: a jarjar format would be better -->
+  <id>dep</id>
+  <formats>
+    <format>jar</format>
+  </formats>
+  <includeBaseDirectory>false</includeBaseDirectory>
+  <fileSets>
+    <fileSet>
+      <outputDirectory>/</outputDirectory>
+    </fileSet>
+  </fileSets>
+  <dependencySets>
+    <dependencySet>
+      <outputDirectory>/</outputDirectory>
+      <unpack>true</unpack>
+      <scope>runtime</scope>
+      <excludes>
+        <exclude>junit:junit</exclude>
+        <exclude>commons-lang:commons-lang</exclude>
+        <exclude>commons-logging:commons-logging</exclude>
+        <exclude>commons-cli:commons-cli</exclude>
+        <exclude>jsch:jsch</exclude>
+        <exclude>org.apache.maven.wagon:wagon-ssh</exclude>
+        <!-- TODO: can probably be removed now -->
+        <exclude>plexus:plexus-container-default</exclude>
+      </excludes>
+    </dependencySet>
+  </dependencySets>
+</assembly>
+```
+
+### References
+
+Assembly plugin
+https://maven.apache.org/plugins/maven-assembly-plugin/
+
+Maven project descriptor used in Maven
+https://maven.apache.org/ref/3.5.3/maven-model/maven.html
+
+Available Plugins in Maven
+https://maven.apache.org/plugins/index.html
+
