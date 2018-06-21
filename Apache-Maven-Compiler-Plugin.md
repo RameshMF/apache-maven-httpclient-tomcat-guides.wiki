@@ -107,13 +107,12 @@ Each developer then defines this property in settings.xml, or sets an environmen
   </activeProfiles>
 </settings>
 ```
-Example 2:Setting the -source and -target of the Java Compiler
+**Example 2:Setting the -source and -target of the Java Compiler**
 
-Setting the -source and -target of the Java Compiler
 Sometimes when you may need to compile a certain project to a different version than what you are currently using. The javac can accept such command using -source and -target. The Compiler Plugin can also be configured to provide these options during compilation.
 
 For example, if you want to use the Java 8 language features (-source 1.8) and also want the compiled classes to be compatible with JVM 1.8 (-target 1.8), you can either add the two following properties, which are the default property names for the plugin parameters:
-
+```xml
 <project>
   [...]
   <properties>
@@ -122,8 +121,9 @@ For example, if you want to use the Java 8 language features (-source 1.8) and a
   </properties>
   [...]
 </project>
+```
 or configure the plugin directly:
-
+```xml
 <project>
   [...]
   <build>
@@ -143,4 +143,4 @@ or configure the plugin directly:
   </build>
   [...]
 </project>
-Note: Merely setting the target option does not guarantee that your code actually runs on a JRE with the specified version. The pitfall is unintended usage of APIs that only exist in later JREs which would make your code fail at runtime with a linkage error. To avoid this issue, you can either configure the compiler's boot classpath to match the target JRE or use the Animal Sniffer Maven Plugin to verify your code doesn't use unintended APIs. In the same way, setting the source option does not guarantee that your code actually compiles on a JDK with the specified version. To compile your code with a specific JDK version, different than the one used to launch Maven, refer to the Compile Using A Different JDK example.
+```
