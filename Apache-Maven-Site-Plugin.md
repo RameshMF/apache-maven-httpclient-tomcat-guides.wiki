@@ -63,11 +63,11 @@ The Site Plugin can also be used to start up the site in Jetty. To do this, exec
 ```
 mvn site:run
 ```
-4. Examples
+## 4. Examples
 In Maven, you can use “mvn site” to generate a documentation site for your project information.
 ```
 mvn site
 ```
 The generated site is under your project “target/site” folder.
-5. Conclusion
+## 5. Conclusion
 https://maven.apache.org/plugins/maven-site-plugin/
