@@ -1,30 +1,28 @@
-The **Compiler Plugin** is used to compile the sources of your project. Since 3.0, the default compiler is **javax.tools.JavaCompiler** (if you are using java 1.6) and is used to compile Java sources. If you want to force the plugin using `javac`, you must configure the plugin option `forceJavacCompilerUse`.
+## 1. Overview
+This quick tutorial introduces the compiler plugin, one of the core plugins of the Maven build tool.
+The **Compiler Plugin** is used to compile the sources of your project.
 
-**Also note that at present the default source setting is 1.5 and the default target setting is 1.5, independently of the JDK you run Maven with. If you want to change these defaults, you should set source and target as described in Setting the -source and -target of the Java Compiler.**
-
-### Goals Overview
+## 2. Plugin Goals
 The Compiler Plugin has two goals. Both are already bound to their proper phases within the Maven Lifecycle and are therefore, automatically executed during their respective phases.
 
 * compiler:compile is bound to the compile phase and is used to compile the main source files.
 * compiler:testCompile is bound to the test-compile phase and is used to compile the test source files.
 
-### Usage
+## 3. Usage
 
-**Compiling Your Java Sources**
+**To compiling Java Sources:**
 
-The goals for the Compiler Plugin are bound to their respective phases in the build lifecycle. So to compile your sources, you need only to tell maven until which lifecycle to execute. The following will compile your sources:
 ```
 mvn compile
 ```
-To compile your test sources, you'll do:
+**To compile test sources:**
 ```
 mvn test-compile
 ```
-The above command will execute both compiler:compile and compiler:testCompile since the compile phase happens a few phases before the test-compile phase.
 
-**Configuring Your Compiler Plugin**
+## 4. Configuring Compiler Plugin
 
-Since the Compiler Plugin executes automatically during their phases, you don't have to put executions unlike many other plugins. However, you should specify the version of the Compiler Plugin.
+Since the _Compiler Plugin_ executes automatically during their phases, you don't have to put executions unlike many other plugins. However, you should specify the version of the Compiler Plugin.
 ```xml
 <project>
   ...
@@ -45,22 +43,11 @@ Since the Compiler Plugin executes automatically during their phases, you don't 
   ...
 </project>
 ```
-Note: Maven 3.0 will issue warnings if you do not specify the version of a plugin.
-
-### Examples
-To provide you with better understanding on some usages of the Compiler Plugin, you can take a look into the following examples:
-
+## 5. Examples
+Refer below examples and use in your projects.
 ** Example 1: Compiling Sources Using A Different JDK**
 
-**Using Maven Toolchains**
-
-To set this up, refer to the Guide to Using Toolchains, which makes use of the Maven Toolchains Plugin.
-
-**Configuring the Compiler Plugin**
-
-Outside of a toolchains, it is still possible to tell the Compiler Plugin the specific `JDK` to use during compilation. Note that such configuration will be specific to this plugin, and will not affect others.
-
-The compilerVersion parameter can be used to specify the version of the compiler that the plugin will use. However, you also need to set fork to true for this to work. For example:
+The _compilerVersion _parameter can be used to specify the version of the compiler that the plugin will use. However, you also need to set fork to true for this to work. For example:
 ```xml
 <project>
   [...]
@@ -109,7 +96,7 @@ Each developer then defines this property in settings.xml, or sets an environmen
 ```
 **Example 2:Setting the -source and -target of the Java Compiler**
 
-Sometimes when you may need to compile a certain project to a different version than what you are currently using. The javac can accept such command using -source and -target. The Compiler Plugin can also be configured to provide these options during compilation.
+Sometimes when you may need to compile a certain project to a different version than what you are currently using. The javac can accept such command using _-source_ and _-target_. The Compiler Plugin can also be configured to provide these options during compilation.
 
 For example, if you want to use the Java 8 language features (-source 1.8) and also want the compiled classes to be compatible with JVM 1.8 (-target 1.8), you can either add the two following properties, which are the default property names for the plugin parameters:
 ```xml
@@ -144,3 +131,6 @@ or configure the plugin directly:
   [...]
 </project>
 ```
+## 6. Conclusion
+In this quick guide, we went over the compiler plugin and gave instructions on using and customizing it.
+The complete source code for this tutorial can be found over on GitHub.
