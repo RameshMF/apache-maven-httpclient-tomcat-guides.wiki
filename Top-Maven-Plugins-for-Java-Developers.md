@@ -174,7 +174,7 @@ To generate the jar from the command line, use the following command:
 ```
 mvn source:jar
 ```
-2. Conclusion
+# 2. Conclusion
 
 All the maven plugins available on
 https://maven.apache.org/plugins/index.html
