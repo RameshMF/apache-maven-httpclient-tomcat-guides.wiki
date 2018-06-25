@@ -45,7 +45,7 @@ Since the _Compiler Plugin_ executes automatically during their phases, you don'
 ```
 ## 5. Examples
 Refer below examples and use in your projects.
-** Example 1: Compiling Sources Using A Different JDK**
+### Example 1: Compiling Sources Using A Different JDK
 
 The _compilerVersion _parameter can be used to specify the version of the compiler that the plugin will use. However, you also need to set fork to true for this to work. For example:
 ```xml
@@ -94,7 +94,7 @@ Each developer then defines this property in settings.xml, or sets an environmen
   </activeProfiles>
 </settings>
 ```
-**Example 2:Setting the -source and -target of the Java Compiler**
+### Example 2:Setting the -source and -target of the Java Compiler
 
 Sometimes when you may need to compile a certain project to a different version than what you are currently using. The javac can accept such command using _-source_ and _-target_. The Compiler Plugin can also be configured to provide these options during compilation.
 
