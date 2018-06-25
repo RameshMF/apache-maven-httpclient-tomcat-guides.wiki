@@ -94,7 +94,20 @@ Furthermore, you can have several directories by adding multiple <resource> elem
    </resources>
    ...
 ```
-### Example 2
+### 2. Specifying a character encoding schemeA character encoding scheme such as ASCII, UTF-8 or UTF-16 can be chosen to be used for the reading and writing of files.
+```xml
+ <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.1.0</version>
+        <configuration>
+          ...
+          <encoding>UTF-8</encoding>
+          ...
+        </configuration>
+      </plugin>
+```
+### Example 3
 Assume we want to copy resource files from the directory input-resources to the directory output-resources and we want to exclude all files ending with the extension .png.
 
 These requirements are satisfied with this configuration:
