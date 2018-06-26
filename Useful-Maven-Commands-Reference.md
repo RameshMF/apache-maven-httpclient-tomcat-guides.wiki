@@ -1,4 +1,4 @@
-[maven-cheatsheet](https://zeroturnaround.com/wp-content/uploads/2017/04/Maven-cheat-sheet-v4-640x452.png)
+![](https://zeroturnaround.com/wp-content/uploads/2017/04/Maven-cheat-sheet-v4-640x452.png)
 
 ## Create project
 ### Create Java project
