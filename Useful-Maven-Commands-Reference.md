@@ -176,3 +176,29 @@ Display plugin's goal description (for goal `compile` in `m-compiler-p` in the e
 ```
 mvn compiler:help -Dgoal=compile -Ddetail
 ```
+
+Help plugin — used to get relative information about a project or the system.
+* _mvn help:describe_ describes the attributes of a plugin
+* _mvn help:effective-pom_ displays the effective POM as an XML for the current build, with the active profiles factored in.
+Dependency plugin — provides the capability to manipulate artifacts.
+* mvn dependency:analyze analyzes the dependencies of this project
+* mvn dependency:tree prints a tree of dependencies Compiler plugin — compiles your java code.
+Set language level with the following configuration:
+```xml
+<plugin>
+ <groupId>org.apache.maven.plugins</groupId>
+ <artifactId>maven-compiler-plugin</
+ artifactId>
+ <version>3.6.1</version>
+ <configuration>
+ <source>1.8</source>
+ <target>1.8</target>
+ </configuration>
+</plugin>
+```
+
+## Maven CLI Options Reference
+http://maven.apache.org/ref/3.1.0/maven-embedder/cli.html
+
+## Maven Plugin Reference
+http://maven.apache.org/plugins/index.html
