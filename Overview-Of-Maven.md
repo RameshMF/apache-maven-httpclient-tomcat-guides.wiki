@@ -40,5 +40,6 @@ Apache Maven can be used in environments where common build tools like GNU Make 
 * Extensible via plug-ins: The Maven build system is extensible via plug-ins, which allows to keep the Maven core small. The Maven core does for example not know how to compile Java source code, this is handled by the compiler plug-in
 
 http://maven.apache.org/what-is-maven.html
+
 http://maven.apache.org/maven-features.html
 
